@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>User registration</h2>
+    <form method="POST">
+        {%csrf_token%}
+        <label for="username" class="form-label">User Name</label>
+        <input type="text" class="form-control" name="username">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" name="email">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" name="password">
+        <label for="confirm-password" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" name="confirm-password">
+        <input type="submit" class="form-control" value="Register">
+    </form>
+    <div class="card">
+        {%if messages%}
+        {%for message in messages%}
+        {{message}}
+        {%endfor%}
+        {%endif%}
+    </div>
+</div>
+
+{% endblock %}

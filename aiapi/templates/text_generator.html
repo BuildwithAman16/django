@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>AI Text Query</title>
+</head>
+<body style="background-color: rgb(150, 110, 110);margin:0;">
+    <div class="container">
+        <h1 style="color: beige;background-color:burlywood;">Ai Text Query</h1>
+        <form action="{% url 'text_generator' %}" method="POST">
+            {% csrf_token %}
+            <label for="prompt" class="form-label">Enter your prompt:</label>
+            <br>
+            <textarea name="prompt" id="prompt" class="form-control" required></textarea>
+            <br>
+            <input type="submit" value="Send" class="form-conrol">
+        </form>
+        <div class="card">
+        {%if response%}
+        {{response}}
+        {%endif%}
+        </div>
+    </div>
+</body>
+</html>

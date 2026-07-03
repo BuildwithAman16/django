@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body
+    {
+        background-color: burlywood;
+    }
+   .nav
+    {
+ background-color: chocolate;
+    }
+    .nav a
+    {
+        color: black;
+        font-size: 25px;
+        font-family: cursive;
+    }
+    h2
+    {
+        font-size: 30px;
+        font-family: cursive;
+        color: black;
+        text-align: center;
+    }
+    .form-label
+    {
+        color: black;
+        font-size: 20px;
+    }
+    .form-control
+    {
+        background-color: cornflowerblue;
+    }
+</style>
+<div class="container" >
+    <h2>User login</h2>
+    <form method="POST">
+        {%csrf_token%}
+        <label for="username" class="form-label">User Name</label>
+        <input type="text" class="form-control" name="username">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" name="password">
+
+        <input type="submit" class="form-control" value="login">
+    </form>
+    <div class="card">
+        {%if messages%}
+        {%for message in messages%}
+        {{message}}
+        {%endfor%}
+        {%endif%}
+    </div>
+</div>
+
+{% endblock %}

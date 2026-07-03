@@ -1,0 +1,28 @@
+{%load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=3">
+    <title>Welcome TO Django Project</title>
+</head>
+
+<body>
+    <div class="nav">
+        <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/calculator/">Calculator</a>
+    <a href="{% url 'student_list' %}">Student List</a>
+    <a href="{% url 'student_by_rollno' %}">Student By Roll No</a>
+    <a href="{% url 'add_student' %}">Add Student</a>
+    <a href="{% url 'user_logout' %}">logout</a>
+    </div>
+    {% block content %}
+
+    {% endblock %}
+
+</body>
+
+</html>

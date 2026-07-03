@@ -1,0 +1,32 @@
+{%extends "base.html"%}
+{%block content%}
+<div class="container">
+    <h2>Get student by Roll No</h2>
+    {% if messages %}
+    {% for message in messages %}
+
+    {{ message }}
+
+    {% endfor %}
+    {% endif %}
+    <form method="post" action="{%url 'add_student'%}">
+        {%csrf_token%}
+        <input type="text" name="name" class="form-control" placeholder="Enter Name"><br>
+        <input type="text" name="rollno" class="form-control" placeholder="Enter Roll No"><br>
+        <input type="text" name="class" class="form-control" placeholder="Enter Class"><br>
+        <input type="text" name="marks" class="form-control" placeholder="Enter marks"><br>
+        <textarea name="profile" class="form-control"></textarea><br>
+        <input type="date" class="form-control" name="doj"><br>
+        <input type="submit" class="form-control" value="Submit">
+
+    </form>
+    <div class="card">
+        {%if messages%}
+        {% for message in messages%}
+        <h6>{{message}}</h6>
+        {%endfor%}
+        {%endif%}
+    </div>
+</div>
+
+{%endblock%}

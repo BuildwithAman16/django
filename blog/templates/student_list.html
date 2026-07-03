@@ -1,0 +1,18 @@
+{%extends "base.html"%}
+{%block content%}
+
+<h1>Welcome to Django Programmin</h1>
+<h3>This is Student page</h3>
+{%if students%}
+{%for student in students%}
+<h4>Name :{{student.name}}</h4>
+<h4>Roll No:{{student.rollno}}</h4>
+<h4>Class:{{student.st_class}}</h4>
+<h4>Marks:{{student.marks}}</h4>
+<h4>Date of Joining:{{student.odj}}</h4>
+<hr>
+{%endfor%}
+{%endif%}
+
+
+{%endblock%}
